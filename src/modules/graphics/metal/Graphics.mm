@@ -921,9 +921,12 @@ id<MTLDepthStencilState> Graphics::getCachedDepthStencilState(const DepthState &
 	stencildesc.writeMask = stencil.writeMask;
 
 	MTLDepthStencilDescriptor *desc = [MTLDepthStencilDescriptor new];
+	if (lastRenderPipelineKey.depthStencilFormat != PIXELFORMAT_UNKNOWN)
+	{
+		desc.depthCompareFunction = getMTLCompareFunction(depth.compare);
+		desc.depthWriteEnabled = depth.write;
+	}
 
-	desc.depthCompareFunction = getMTLCompareFunction(depth.compare);
-	desc.depthWriteEnabled = depth.write;
 	desc.frontFaceStencil = stencildesc;
 	desc.backFaceStencil = stencildesc;
 
